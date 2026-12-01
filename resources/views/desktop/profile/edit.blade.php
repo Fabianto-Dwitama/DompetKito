@@ -1,11 +1,14 @@
 
 @extends('desktop.layouts.app')
 
+@section('title', 'Kelola Profil - DompetKito')
+@section('page-heading', 'Kelola Profil')
+
 @section('content')
 <style>
     .profile-page {
         max-width: 900px;
-        color: #f3f4f6;
+        color: #4b2926;
     }
 
     .profile-page h1 {
@@ -14,88 +17,116 @@
     }
 
     .profile-description {
-        color: #a1a1aa;
-        margin-bottom: 24px;
+        color: #8a7b73;
+        margin: 0 0 28px;
+        line-height: 1.6;
     }
 
     .profile-back {
         display: inline-block;
         margin-bottom: 24px;
-        color: #93c5fd;
-        text-decoration: none;
+        color: #70433c;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .profile-back:hover {
+        color: #4b2926;
+        text-decoration: underline;
     }
 
     .profile-card {
-        background: #202020;
-        border: 1px solid #343434;
-        border-radius: 10px;
-        padding: 24px;
+        background: #fffdf9;
+        border: 1px solid #e8dfd3;
+        border-radius: 20px;
+        padding: 28px;
         margin-bottom: 24px;
+        box-shadow: 0 6px 20px rgba(75, 41, 38, 0.04);
     }
 
     .profile-card h2 {
-        margin: 0 0 20px;
+        margin: 0 0 24px;
         font-size: 20px;
+        color: #4b2926;
     }
 
     .profile-field {
-        margin-bottom: 18px;
+        margin-bottom: 20px;
     }
 
     .profile-field label {
         display: block;
-        margin-bottom: 8px;
-        color: #d4d4d8;
+        margin-bottom: 9px;
+        color: #5a3532;
+        font-size: 14px;
+        font-weight: 600;
     }
 
     .profile-field input {
         box-sizing: border-box;
         width: 100%;
         max-width: 520px;
-        padding: 11px 12px;
-        border: 1px solid #454545;
-        border-radius: 6px;
-        background: #151515;
-        color: #f3f4f6;
+        padding: 12px 14px;
+        border: 1px solid #e2d6ca;
+        border-radius: 10px;
+        background: #fffdf9;
+        color: #4b2926;
         font-size: 15px;
+        transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .profile-field input:focus {
-        outline: 2px solid #60a5fa;
-        border-color: transparent;
+        outline: none;
+        border-color: #a77a6c;
+        box-shadow: 0 0 0 3px rgba(167, 122, 108, 0.15);
     }
 
     .profile-button {
-        padding: 11px 18px;
+        padding: 12px 18px;
         border: none;
-        border-radius: 6px;
-        background: #2563eb;
-        color: white;
+        border-radius: 10px;
+        background: #5a3532;
+        color: #fffaf2;
         font-size: 14px;
+        font-weight: 600;
         cursor: pointer;
+        transition: background 0.2s;
     }
 
     .profile-button:hover {
-        background: #1d4ed8;
+        background: #70433c;
     }
 
     .profile-success {
-        padding: 12px 14px;
-        margin-bottom: 18px;
-        border-radius: 6px;
-        background: #163a2a;
-        color: #86efac;
+        padding: 13px 15px;
+        margin-bottom: 20px;
+        border: 1px solid #c9dfc9;
+        border-radius: 10px;
+        background: #eff7ed;
+        color: #35633b;
+        font-size: 14px;
     }
 
     .profile-error {
-        color: #fca5a5;
+        color: #a33b35;
         font-size: 13px;
-        margin-top: 6px;
+        margin-top: 7px;
+    }
+
+    @media (max-width: 768px) {
+        .profile-card {
+            padding: 20px;
+            border-radius: 16px;
+        }
+
+        .profile-page h1 {
+            font-size: 24px;
+        }
     }
 </style>
 
 <div class="profile-page">
-    <a class="profile-back" href="{{ url('/') }}">
+    <a class="profile-back" href="{{ route('dashboard') }}">
         ← Kembali ke Dasbor
     </a>
 
