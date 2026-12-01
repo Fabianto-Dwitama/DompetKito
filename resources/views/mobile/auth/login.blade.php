@@ -1,17 +1,83 @@
 <!DOCTYPE html>
 <html lang="id">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Login</title></head>
-<body>
-    <h2>Masuk ke Akun</h2>
-    @if(session('success')) <p style="color:green">{{ session('success') }}</p> @endif
-    @if($errors->any()) <p style="color:red">{{ $errors->first() }}</p> @endif
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Masuk - DompetKito</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="bg-[#EDE7DF] text-[#3B2314] antialiased selection:bg-[#5C3419] selection:text-white">
 
-    <form method="POST" action="{{ route('login') }}">
-        @csrf
-        <div><label>Email:</label><br><input type="email" name="email" value="{{ old('email') }}" required></div><br>
-        <div><label>Kata Sandi:</label><br><input type="password" name="password" required></div><br>
-        <button type="submit">Login</button>
-    </form>
-    <p>Belum punya akun? <a href="{{ route('register') }}">Daftar di sini</a></p>
+    <div class="min-h-screen max-w-md mx-auto bg-[#FBF9F6] shadow-xl flex flex-col">
+
+        {{-- Header Cokelat Espresso --}}
+        <div class="bg-[#5C3419] text-white px-6 pt-7 pb-20 rounded-b-[32px]">
+            <div class="flex items-center justify-between mb-7">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-[#DFB88F] text-[#3B2314] flex items-center justify-center font-extrabold text-base shadow-sm">
+                        D
+                    </div>
+                    <span class="font-bold text-base tracking-wide">DompetKito</span>
+                </div>
+                <a href="?mode=desktop"
+                   class="px-3 py-1.5 rounded-full bg-[#764626] text-[#F3E6D8] hover:bg-[#89532F] text-xs font-medium transition">
+                    Versi Laptop
+                </a>
+            </div>
+
+            <h1 class="text-2xl font-bold text-white">Selamat Datang</h1>
+            <p class="text-xs text-[#E4D1BE] mt-1">Masuk untuk mencatat pemasukan dan pengeluaranmu.</p>
+        </div>
+
+        {{-- Kartu Form Login --}}
+        <div class="px-5 -mt-12 flex-1">
+            <div class="bg-white rounded-3xl p-6 shadow-[0_6px_24px_rgba(92,52,25,0.08)] border border-[#EFE6DC]">
+
+                @if (session('status'))
+                    <div class="mb-4 p-3 rounded-2xl bg-[#EEF6EE] border border-[#C6E0C6] text-xs text-[#2D6A32] font-medium">
+                        {{ session('status') }}
+                    </div>
+                @endif
+
+                <form action="{{ route('login') }}" method="POST" class="space-y-4">
+                    @csrf
+
+                    <div>
+                        <label for="email" class="block text-xs font-semibold text-[#5C3419] mb-1.5">Alamat Email</label>
+                        <input type="email" id="email" name="email" value="{{ old('email') }}" placeholder="nama@email.com" required autofocus
+                            class="w-full px-4 py-3.5 text-sm bg-[#FBF9F6] text-[#3B2314] rounded-2xl border border-[#E5D9CC] focus:bg-white focus:border-[#5C3419] focus:ring-2 focus:ring-[#DFB88F]/50 outline-none transition">
+                        @error('email')
+                            <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div>
+                        <label for="password" class="block text-xs font-semibold text-[#5C3419] mb-1.5">Kata Sandi</label>
+                        <input type="password" id="password" name="password" placeholder="Masukkan kata sandi" required
+                            class="w-full px-4 py-3.5 text-sm bg-[#FBF9F6] text-[#3B2314] rounded-2xl border border-[#E5D9CC] focus:bg-white focus:border-[#5C3419] focus:ring-2 focus:ring-[#DFB88F]/50 outline-none transition">
+                        @error('password')
+                            <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-3.5 px-4 mt-2 bg-[#5C3419] hover:bg-[#492812] active:scale-[0.99] text-white text-sm font-bold rounded-2xl shadow-md transition">
+                        Masuk ke Akun
+                    </button>
+                </form>
+
+                <div class="mt-6 pt-5 border-t border-[#EFE6DC] text-center">
+                    <p class="text-xs text-[#8C7564]">
+                        Belum punya akun?
+                        <a href="{{ route('register') }}?mode=mobile" class="font-bold text-[#5C3419] hover:underline ml-1">
+                            Daftar di sini
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
 </body>
 </html>
