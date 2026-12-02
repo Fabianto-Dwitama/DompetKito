@@ -247,45 +247,12 @@
                 </div>
             @endif
 
-            <form method="POST" action="{{ route('login') }}">
-                @csrf
-
-                <div class="form-group">
-                    <label for="email">Alamat Email</label>
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        value="{{ old('email') }}"
-                        placeholder="Masukkan alamat email"
-                        autocomplete="email"
-                        required
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label for="password">Kata Sandi</label>
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        placeholder="Masukkan kata sandi"
-                        autocomplete="current-password"
-                        required
-                    >
-                </div>
-
-                <button type="submit" class="login-button">
-                    Masuk ke Akun
-                </button>
-            </form>
-
-            <p class="register-link">
-                Belum punya akun?
-                <a href="{{ route('register') }}">Daftar di sini</a>
-            </p>
-
-        </div>
-    </div>
+    <form method="POST" action="{{ route('login') }}">
+        @csrf
+        <div><label>Email:</label><br><input type="email" name="email" value="{{ old('email') }}" required></div><br>
+        <div><label>Kata Sandi:</label><br><input type="password" name="password" required></div><br>
+        <button type="submit">Login</button>
+    </form>
+    <p>Belum punya akun? <a href="{{ route('register') }}">Daftar di sini</a></p>
 </body>
 </html>
