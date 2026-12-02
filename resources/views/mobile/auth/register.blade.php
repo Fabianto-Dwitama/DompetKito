@@ -20,10 +20,9 @@
                     </svg>
                     Kembali
                 </a>
-                <a href="?mode=desktop"
-                   class="px-3 py-1.5 rounded-full bg-[#764626] text-[#F3E6D8] hover:bg-[#89532F] text-xs font-medium transition">
-                    Versi Laptop
-                </a>
+                <span class="px-3 py-1.5 rounded-full bg-[#764626] text-[#F3E6D8] text-xs font-medium select-none">
+                    Versi Mobile
+                </span>
             </div>
 
             <h1 class="text-2xl font-bold text-white">Buat Akun Baru</h1>
@@ -80,7 +79,13 @@
                     <p class="text-xs text-[#8C7564]">
                         Sudah punya akun?
                         <a href="{{ route('login') }}?mode=mobile" class="font-bold text-[#5C3419] hover:underline ml-1">
-                            Masuk di sini
+                            Login di sini
+                        </a>
+                    </p>
+                    <p style="margin-top: 12px; text-align: center;">
+                        <a href="{{ route('register', ['mode' => 'Desktop']) }}"
+                        style="color: #70433c; font-size: 13px; text-decoration: underline;">
+                            Beralih ke Versi Desktop
                         </a>
                     </p>
                 </div>

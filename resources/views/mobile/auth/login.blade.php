@@ -19,10 +19,9 @@
                     </div>
                     <span class="font-bold text-base tracking-wide">DompetKito</span>
                 </div>
-                <a href="?mode=desktop"
-                   class="px-3 py-1.5 rounded-full bg-[#764626] text-[#F3E6D8] hover:bg-[#89532F] text-xs font-medium transition">
-                    Versi Laptop
-                </a>
+                <span class="px-3 py-1.5 rounded-full bg-[#764626] text-[#F3E6D8] text-xs font-medium select-none">
+                    Versi Mobile
+                </span>
             </div>
 
             <h1 class="text-2xl font-bold text-white">Selamat Datang</h1>
@@ -73,12 +72,16 @@
                             Daftar di sini
                         </a>
                     </p>
+                    <p style="margin-top: 12px; text-align: center;">
+                        <a href="{{ route('login', ['mode' => 'Desktop']) }}"
+                        style="color: #70433c; font-size: 13px; text-decoration: underline;">
+                            Beralih ke Versi Desktop
+                        </a>
+                    </p>
                 </div>
             </div>
         </div>
 
     </div>
-    <a href="?mode=desktop">versi desktop</a>
-
 </body>
 </html>

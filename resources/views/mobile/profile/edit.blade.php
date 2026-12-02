@@ -8,13 +8,9 @@
     <div class="bg-[#5C3419] text-white px-5 pt-6 pb-20 rounded-b-[32px]">
         <div class="flex items-center justify-between mb-5">
             <span class="text-sm font-semibold tracking-wide text-[#F3E6D8]">DompetKito</span>
-            <a href="?mode=desktop"
-               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FBF9F6] text-[#5C3419] text-xs font-semibold shadow-sm active:scale-95 transition">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-                Mode Laptop
-            </a>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FBF9F6] text-[#5C3419] text-xs font-semibold shadow-sm select-none">
+                Versi Mobile
+            </span>
         </div>
 
         {{-- Identitas Pengguna di Header --}}
