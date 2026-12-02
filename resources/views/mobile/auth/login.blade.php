@@ -78,6 +78,7 @@
         </div>
 
     </div>
+    <a href="?mode=desktop">versi desktop</a>
 
 </body>
 </html>
