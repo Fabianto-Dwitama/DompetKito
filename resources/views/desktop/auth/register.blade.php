@@ -325,7 +325,14 @@
 
             <p class="login-link">
                 Sudah punya akun?
-                <a href="{{ route('login') }}">Login di sini</a>
+                <a href="{{ route('login', ['mode' => 'desktop']) }}">Login di sini</a>
+            </p>
+
+            <p style="margin-top: 20px; text-align: center;">
+                <a href="{{ route('register', ['mode' => 'mobile']) }}"
+                style="color: #70433c; font-size: 14px;">
+                    Beralih ke Versi Mobile
+                </a>
             </p>
 
         </div>
