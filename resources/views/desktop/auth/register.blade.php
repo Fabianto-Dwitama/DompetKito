@@ -12,96 +12,172 @@
             box-sizing: border-box;
         }
 
+        :root {
+            --brown: #4b2926;
+            --brown-light: #70433c;
+            --cream: #f8f4ed;
+            --text: #4b2926;
+            --muted: #8a7b73;
+            --border: #e5ddd2;
+        }
+
         body {
             margin: 0;
             min-height: 100vh;
             font-family: Arial, sans-serif;
-            background: #f5f1e9;
-            color: #4b2926;
+            background: var(--cream);
+            color: var(--text);
+        }
+
+        .auth-page {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            min-height: 100vh;
+        }
+
+        /* PANEL VISUAL */
+
+        .visual-panel {
+            position: sticky;
+            top: 0;
             display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 30px 20px;
-        }
-
-        .register-container {
-            width: 100%;
-            max-width: 520px;
-            background: #fffdf9;
-            border-radius: 28px;
-            overflow: hidden;
-            box-shadow: 0 12px 40px rgba(75, 41, 38, 0.10);
-        }
-
-        .register-header {
-            background: linear-gradient(135deg, #4b2926, #70433c);
-            color: #fffaf2;
-            padding: 32px 32px 56px;
-            border-radius: 0 0 30px 30px;
-        }
-
-        .brand-row {
-            display: flex;
-            align-items: center;
+            flex-direction: column;
             justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 30px;
+            height: 100vh;
+            min-height: 600px;
+            padding: 48px 56px;
+            overflow: hidden;
+            color: #fffaf2;
+
+            background-image:
+                linear-gradient(
+                    135deg,
+                    rgba(75, 41, 38, 0.82),
+                    rgba(75, 41, 38, 0.38) 55%,
+                    rgba(75, 41, 38, 0.72)
+                ),
+                url('{{ asset('images/wallet-login.png') }}');
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .visual-panel::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(30, 15, 12, 0.12),
+                transparent 40%,
+                rgba(30, 15, 12, 0.25)
+            );
+            pointer-events: none;
+        }
+
+        .visual-content,
+        .visual-footer {
+            position: relative;
+            z-index: 1;
         }
 
         .brand {
             display: flex;
             align-items: center;
-            gap: 12px;
-            font-size: 20px;
+            gap: 14px;
+            font-size: 23px;
             font-weight: bold;
+            letter-spacing: -0.5px;
         }
 
         .brand-logo {
-            width: 42px;
-            height: 42px;
-            border-radius: 13px;
-            background: #e4c99e;
-            color: #4b2926;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 20px;
+            width: 48px;
+            height: 48px;
+            border-radius: 15px;
+            background: #e4c99e;
+            color: var(--brown);
+            font-size: 23px;
+            font-weight: bold;
+            box-shadow: 0 8px 24px rgba(30, 15, 12, 0.15);
+        }
+
+        .visual-message {
+            max-width: 540px;
+            margin-top: 100px;
+        }
+
+        .visual-message .eyebrow {
+            display: inline-block;
+            margin-bottom: 22px;
+            padding: 9px 15px;
+            border: 1px solid rgba(255, 250, 242, 0.35);
+            border-radius: 30px;
+            background: rgba(255, 250, 242, 0.12);
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .visual-message h1 {
+            margin: 0 0 22px;
+            font-size: clamp(38px, 4.2vw, 62px);
+            line-height: 1.12;
+            letter-spacing: -2px;
+        }
+
+        .visual-message p {
+            max-width: 420px;
+            margin: 0;
+            color: #f5e7dc;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .visual-footer {
+            color: rgba(255, 250, 242, 0.75);
+            font-size: 12px;
+        }
+
+        /* PANEL FORM */
+
+        .form-panel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 56px;
+            background: #fffdf9;
+        }
+
+        .form-content {
+            width: 100%;
+            max-width: 440px;
+            padding: 20px 0;
+        }
+
+        .form-brand {
+            margin-bottom: 38px;
+            font-size: 18px;
             font-weight: bold;
         }
 
-        .version-label {
-            background: rgba(255, 255, 255, 0.12);
-            padding: 9px 14px;
-            border-radius: 20px;
-            font-size: 12px;
-            white-space: nowrap;
+        .form-heading {
+            margin-bottom: 28px;
         }
 
-        .register-header h1 {
-            margin: 0 0 10px;
-            font-size: 28px;
+        .form-heading h2 {
+            margin: 0 0 12px;
+            font-size: 32px;
+            letter-spacing: -1px;
         }
 
-        .register-header p {
+        .form-heading p {
             margin: 0;
+            color: var(--muted);
             font-size: 14px;
-            line-height: 1.6;
-            color: #f0ded3;
-        }
-
-        .register-form-card {
-            background: #fffdf9;
-            margin: -28px 22px 24px;
-            padding: 28px;
-            border-radius: 24px;
-            position: relative;
-        }
-
-        .form-intro {
-            margin: 0 0 22px;
-            font-size: 14px;
-            color: #8a7b73;
-            line-height: 1.5;
+            line-height: 1.7;
         }
 
         .error-message {
@@ -125,18 +201,19 @@
 
         .form-group label {
             display: block;
-            font-size: 13px;
             margin-bottom: 9px;
             color: #6c5a54;
+            font-size: 13px;
+            font-weight: 600;
         }
 
         .form-group input {
             width: 100%;
             padding: 15px 16px;
-            border: 1px solid #e5ddd2;
-            border-radius: 15px;
+            border: 1px solid var(--border);
+            border-radius: 13px;
             background: #fffdf9;
-            color: #4b2926;
+            color: var(--text);
             font-size: 14px;
             outline: none;
             transition: border-color 0.2s, box-shadow 0.2s;
@@ -157,7 +234,7 @@
         .register-button {
             width: 100%;
             border: none;
-            border-radius: 15px;
+            border-radius: 13px;
             padding: 16px;
             margin-top: 5px;
             background: #5a3532;
@@ -165,22 +242,23 @@
             font-size: 15px;
             font-weight: bold;
             cursor: pointer;
-            transition: background 0.2s;
+            transition: background 0.2s, transform 0.2s;
         }
 
         .register-button:hover {
             background: #70433c;
+            transform: translateY(-1px);
         }
 
         .login-link {
             text-align: center;
             margin: 25px 0 0;
             font-size: 13px;
-            color: #8a7b73;
+            color: var(--muted);
         }
 
         .login-link a {
-            color: #4b2926;
+            color: var(--brown);
             font-weight: bold;
             text-decoration: none;
             margin-left: 5px;
@@ -190,152 +268,209 @@
             text-decoration: underline;
         }
 
-        @media (max-width: 480px) {
-            body {
-                padding: 16px;
+        .mobile-switch {
+            margin-top: 28px;
+            text-align: center;
+        }
+
+        .mobile-switch a {
+            color: var(--brown-light);
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .mobile-switch a:hover {
+            text-decoration: underline;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .auth-page {
+                grid-template-columns: 1fr 1fr;
             }
 
-            .register-header {
-                padding: 27px 22px 52px;
+            .visual-panel {
+                padding: 36px;
             }
 
-            .brand {
-                font-size: 17px;
+            .form-panel {
+                padding: 36px;
             }
 
-            .brand-logo {
-                width: 38px;
-                height: 38px;
+            .visual-message h1 {
+                font-size: 38px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .auth-page {
+                grid-template-columns: 1fr;
             }
 
-            .register-header h1 {
-                font-size: 25px;
+            .visual-panel {
+                position: relative;
+                height: auto;
+                min-height: 280px;
+                padding: 28px;
             }
 
-            .register-form-card {
-                margin: -25px 12px 16px;
-                padding: 24px 20px;
+            .visual-message {
+                margin-top: 45px;
             }
 
-            .version-label {
-                font-size: 11px;
-                padding: 8px 10px;
+            .visual-message h1 {
+                font-size: 34px;
+                letter-spacing: -1px;
+            }
+
+            .visual-message p {
+                font-size: 14px;
+            }
+
+            .visual-footer {
+                margin-top: 40px;
+            }
+
+            .form-panel {
+                padding: 36px 24px;
+            }
+
+            .form-brand {
+                margin-bottom: 30px;
             }
         }
     </style>
 </head>
 
 <body>
-    <div class="register-container">
+    <main class="auth-page">
 
-        <header class="register-header">
-            <div class="brand-row">
+        <section class="visual-panel">
+            <div class="visual-content">
                 <div class="brand">
                     <div class="brand-logo">D</div>
                     <span>DompetKito</span>
                 </div>
 
-                <div class="version-label">
-                    Versi Laptop
+                <div class="visual-message">
+                    <span class="eyebrow">Mulai perjalanan finansialmu</span>
+
+                    <h1>Langkah kecil.<br>Keuangan lebih baik.</h1>
+
+                    <p>
+                        Buat akun DompetKito dan mulai catat pemasukan
+                        serta pengeluaranmu dengan lebih teratur.
+                    </p>
                 </div>
             </div>
 
-            <h1>Buat Akun Baru</h1>
-            <p>Mulai catat dan pantau keuangan pribadimu.</p>
-        </header>
+            <div class="visual-footer">
+                © {{ date('Y') }} DompetKito · Kelola uang dengan lebih bijak
+            </div>
+        </section>
 
-        <div class="register-form-card">
+        <section class="form-panel">
+            <div class="form-content">
 
-            <p class="form-intro">
-                Isi data berikut untuk membuat akun DompetKito.
-            </p>
-
-            @if($errors->any())
-                <div class="error-message">
-                    <ul>
-                        @foreach($errors->all() as $err)
-                            <li>{{ $err }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
-
-            <form method="POST" action="{{ route('register') }}">
-                @csrf
-
-                <div class="form-group">
-                    <label for="name">Nama Lengkap</label>
-                    <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        value="{{ old('name') }}"
-                        placeholder="Masukkan nama lengkap"
-                        autocomplete="name"
-                        required
-                    >
+                <div class="form-brand">
+                    DompetKito
                 </div>
 
-                <div class="form-group">
-                    <label for="email">Alamat Email</label>
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        value="{{ old('email') }}"
-                        placeholder="Masukkan alamat email"
-                        autocomplete="email"
-                        required
-                    >
+                <div class="form-heading">
+                    <h2>Buat Akun Baru</h2>
+                    <p>Isi data berikut untuk mulai menggunakan DompetKito.</p>
                 </div>
 
-                <div class="form-group">
-                    <label for="password">Kata Sandi</label>
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        placeholder="Buat kata sandi"
-                        autocomplete="new-password"
-                        required
-                    >
-                    <span class="field-hint">
-                        Minimal 6 karakter.
-                    </span>
+                @if($errors->any())
+                    <div class="error-message">
+                        <ul>
+                            @foreach($errors->all() as $err)
+                                <li>{{ $err }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                <form method="POST" action="{{ route('register') }}">
+                    @csrf
+
+                    <div class="form-group">
+                        <label for="name">Nama Lengkap</label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            value="{{ old('name') }}"
+                            placeholder="Masukkan nama lengkap"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Alamat Email</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            value="{{ old('email') }}"
+                            placeholder="Masukkan alamat email"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Kata Sandi</label>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Buat kata sandi"
+                            autocomplete="new-password"
+                            required
+                        >
+                        <span class="field-hint">
+                            Minimal 6 karakter.
+                        </span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password_confirmation">
+                            Ulangi Kata Sandi
+                        </label>
+                        <input
+                            type="password"
+                            id="password_confirmation"
+                            name="password_confirmation"
+                            placeholder="Masukkan ulang kata sandi"
+                            autocomplete="new-password"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="register-button">
+                        Daftar Akun
+                    </button>
+                </form>
+
+                <p class="login-link">
+                    Sudah punya akun?
+                    <a href="{{ route('login', ['mode' => 'desktop']) }}">
+                        Login di sini
+                    </a>
+                </p>
+
+                <div class="mobile-switch">
+                    <a href="{{ route('register', ['mode' => 'mobile']) }}">
+                        Beralih ke Versi Mobile
+                    </a>
                 </div>
 
-                <div class="form-group">
-                    <label for="password_confirmation">
-                        Ulangi Kata Sandi
-                    </label>
-                    <input
-                        type="password"
-                        id="password_confirmation"
-                        name="password_confirmation"
-                        placeholder="Masukkan ulang kata sandi"
-                        autocomplete="new-password"
-                        required
-                    >
-                </div>
+            </div>
+        </section>
 
-                <button type="submit" class="register-button">
-                    Daftar Akun
-                </button>
-            </form>
-
-            <p class="login-link">
-                Sudah punya akun?
-                <a href="{{ route('login', ['mode' => 'desktop']) }}">Login di sini</a>
-            </p>
-
-            <p style="margin-top: 20px; text-align: center;">
-                <a href="{{ route('register', ['mode' => 'mobile']) }}"
-                style="color: #70433c; font-size: 14px;">
-                    Beralih ke Versi Mobile
-                </a>
-            </p>
-
-        </div>
-    </div>
+    </main>
 </body>
 </html>
