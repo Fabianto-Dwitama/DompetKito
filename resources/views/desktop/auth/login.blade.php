@@ -282,7 +282,14 @@
 
             <p class="register-link">
                 Belum punya akun?
-                <a href="{{ route('register') }}">Daftar di sini</a>
+                <a href="{{ route('register', ['mode' => 'desktop']) }}">Daftar di sini</a>
+            </p>
+
+            <p style="margin-top: 20px; text-align: center;">
+                <a href="{{ route('login', ['mode' => 'mobile']) }}"
+                style="color: #70433c; font-size: 14px;">
+                    Beralih ke Versi Mobile
+                </a>
             </p>
 
         </div>
