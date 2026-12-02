@@ -6,7 +6,10 @@
     <title>Daftar Akun - DompetKito</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-[#EDE7DF] text-[#3B2314] antialiased selection:bg-[#5C3419] selection:text-white">
+<body
+    class="bg-[#EDE7DF] text-[#3B2314] antialiased selection:bg-[#5C3419] selection:text-white"
+    style="background-image: linear-gradient(rgba(237, 231, 223, 0.35), rgba(237, 231, 223, 0.35)), url('{{ asset('images/wallet-login.png') }}'); background-size: cover; background-position: center; background-attachment: fixed;"
+>
 
     <div class="min-h-screen max-w-md mx-auto bg-[#FBF9F6] shadow-xl flex flex-col pb-8">
 
