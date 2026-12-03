@@ -47,3 +47,14 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
         return view('admin.dashboard');
     })->name('dashboard');
 });
+
+Route::middleware(['auth', 'role:user'])->group(function () {
+    Route::get('/dashboard', function () {
+        return app(\App\Http\Controllers\HomeController::class)->index();
+    })->name('dashboard');
+
+    // Route tampilan UI sementara (belum ada logic backend)
+    Route::view('/transaksi', 'mobile.transaksi.index')->name('transaksi.index');
+    Route::view('/kantong', 'mobile.kantong.index')->name('kantong.index');
+    Route::view('/laporan', 'mobile.laporan.index')->name('laporan.index');
+});
