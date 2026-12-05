@@ -32,15 +32,18 @@ class User extends Authenticatable
         ];
     }
 
-    // Relasi: Satu user punya banyak kantong
     public function kantongs()
     {
         return $this->hasMany(Kantong::class);
     }
 
-    // Relasi: Satu user punya banyak kategori
     public function kategoris()
     {
         return $this->hasMany(Kategori::class);
+    }
+
+    public function transaksis()
+    {
+        return $this->hasMany(Transaksi::class);
     }
 }

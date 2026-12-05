@@ -15,12 +15,16 @@ class Kategori extends Model
     protected $fillable = [
         'user_id',
         'nama',
-        'jenis', // 'pemasukan' atau 'pengeluaran'
+        'jenis',
     ];
 
-    // Relasi: Satu kategori dimiliki oleh satu user
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function transaksis()
+    {
+        return $this->hasMany(Transaksi::class);
     }
 }
