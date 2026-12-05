@@ -31,4 +31,16 @@ class User extends Authenticatable
             'is_active' => 'boolean',
         ];
     }
+
+    // Relasi: Satu user punya banyak kantong
+    public function kantongs()
+    {
+        return $this->hasMany(Kantong::class);
+    }
+
+    // Relasi: Satu user punya banyak kategori
+    public function kategoris()
+    {
+        return $this->hasMany(Kategori::class);
+    }
 }

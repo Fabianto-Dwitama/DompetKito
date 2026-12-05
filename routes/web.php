@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\KantongController;
+use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -39,6 +41,18 @@ Route::middleware(['auth', 'role:user'])->group(function () {
     Route::get('/dashboard', function () {
         return app(\App\Http\Controllers\HomeController::class)->index();
     })->name('dashboard');
+
+    // Kelola Kantong Dana
+    Route::get('/kantong', [KantongController::class, 'index'])->name('kantong.index');
+    Route::post('/kantong', [KantongController::class, 'store'])->name('kantong.store');
+    Route::put('/kantong/{kantong}', [KantongController::class, 'update'])->name('kantong.update');
+    Route::delete('/kantong/{kantong}', [KantongController::class, 'destroy'])->name('kantong.destroy');
+
+    // Kelola Kategori Transaksi
+    Route::get('/kategori', [KategoriController::class, 'index'])->name('kategori.index');
+    Route::post('/kategori', [KategoriController::class, 'store'])->name('kategori.store');
+    Route::put('/kategori/{kategori}', [KategoriController::class, 'update'])->name('kategori.update');
+    Route::delete('/kategori/{kategori}', [KategoriController::class, 'destroy'])->name('kategori.destroy');
 });
 
 // Rute KHUSUS ADMIN (Pengguna biasa otomatis diblokir 403 di sini)
@@ -46,15 +60,4 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('/dashboard', function () {
         return view('admin.dashboard');
     })->name('dashboard');
-});
-
-Route::middleware(['auth', 'role:user'])->group(function () {
-    Route::get('/dashboard', function () {
-        return app(\App\Http\Controllers\HomeController::class)->index();
-    })->name('dashboard');
-
-    // Route tampilan UI sementara (belum ada logic backend)
-    Route::view('/transaksi', 'mobile.transaksi.index')->name('transaksi.index');
-    Route::view('/kantong', 'mobile.kantong.index')->name('kantong.index');
-    Route::view('/laporan', 'mobile.laporan.index')->name('laporan.index');
 });

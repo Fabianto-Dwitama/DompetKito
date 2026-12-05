@@ -1,43 +1,43 @@
-@extends('mobile.layouts.app')
-@section('title', 'Kantong - DompetKito')
-@section('content')
-    <div class="bg-[#5C3419] text-white px-5 pt-6 pb-8 rounded-b-[28px] flex items-center justify-between">
-        <div>
-            <h1 class="text-lg font-extrabold">Kantong Saya</h1>
-            <p class="text-xs text-[#DFB88F] mt-0.5">Kelola pembagian saldo Anda</p>
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Kelola Kantong</title></head>
+<body>
+    <h2>Kelola Kantong Dana</h2>
+    <p><strong>Total Semua Saldo:</strong> Rp {{ number_format($totalSaldo, 0, ',', '.') }}</p>
+    <a href="{{ route('dashboard') }}">Dasbor</a> | <a href="{{ route('kategori.index') }}">Kelola Kategori</a>
+    <hr>
+
+    @if(session('success')) <p style="color:green">{{ session('success') }}</p> @endif
+    @if($errors->any()) <p style="color:red">{{ $errors->first() }}</p> @endif
+
+    <h3>Tambah Kantong Baru</h3>
+    <form method="POST" action="{{ route('kantong.store') }}">
+        @csrf
+        <input type="text" name="nama" placeholder="Nama kantong (misal: Tunai, BCA)" required>
+        <input type="number" name="saldo" placeholder="Saldo awal (opsional)" min="0">
+        <button type="submit">Tambah</button>
+    </form>
+    <hr>
+
+    <h3>Daftar Kantong Saya</h3>
+    @forelse($kantongs as $k)
+        <div style="margin-bottom: 15px; padding: 10px; border: 1px solid #ccc;">
+            <form method="POST" action="{{ route('kantong.update', $k->id) }}" style="display:inline;">
+                @csrf
+                @method('PUT')
+                <input type="text" name="nama" value="{{ $k->nama }}" required>
+                <input type="number" name="saldo" value="{{ (int) $k->saldo }}" min="0" required>
+                <button type="submit">Simpan Perubahan</button>
+            </form>
+
+            <form method="POST" action="{{ route('kantong.destroy', $k->id) }}" style="display:inline;" onsubmit="return confirm('Hapus kantong ini?')">
+                @csrf
+                @method('DELETE')
+                <button type="submit" style="color:red;">Hapus</button>
+            </form>
         </div>
-        <button type="button" class="bg-[#DFB88F] text-[#3B2314] text-xs font-bold px-3.5 py-2 rounded-xl shadow">+ Kantong</button>
-    </div>
-    <div class="px-4 pt-5 space-y-3">
-        <div class="bg-white rounded-3xl p-4 shadow-sm border border-[#EADFD3] flex items-center justify-between">
-            <div class="flex items-center gap-3.5">
-                <div class="w-12 h-12 rounded-2xl bg-[#5C3419] text-white flex items-center justify-center text-xl">👛</div>
-                <div>
-                    <p class="text-sm font-bold text-[#3B2314]">Kantong Harian</p>
-                    <p class="text-xs text-[#8C6D58]">Makan, transport & jajan</p>
-                </div>
-            </div>
-            <p class="text-sm font-extrabold text-[#3B2314]">Rp 450.000</p>
-        </div>
-        <div class="bg-white rounded-3xl p-4 shadow-sm border border-[#EADFD3] flex items-center justify-between">
-            <div class="flex items-center gap-3.5">
-                <div class="w-12 h-12 rounded-2xl bg-[#DFB88F] text-[#3B2314] flex items-center justify-center text-xl">🏦</div>
-                <div>
-                    <p class="text-sm font-bold text-[#3B2314]">Dana Darurat</p>
-                    <p class="text-xs text-[#8C6D58]">Target Rp 1.150.000 (65%)</p>
-                </div>
-            </div>
-            <p class="text-sm font-extrabold text-[#3B2314]">Rp 750.000</p>
-        </div>
-        <div class="bg-white rounded-3xl p-4 shadow-sm border border-[#EADFD3] flex items-center justify-between">
-            <div class="flex items-center gap-3.5">
-                <div class="w-12 h-12 rounded-2xl bg-[#F3E6D8] text-[#5C3419] flex items-center justify-center text-xl">🎓</div>
-                <div>
-                    <p class="text-sm font-bold text-[#3B2314]">Kuliah & Lab</p>
-                    <p class="text-xs text-[#8C6D58]">Kebutuhan semester</p>
-                </div>
-            </div>
-            <p class="text-sm font-extrabold text-[#3B2314]">Rp 250.000</p>
-        </div>
-    </div>
-@endsection
+    @empty
+        <p>Belum ada kantong dana.</p>
+    @endforelse
+</body>
+</html>
