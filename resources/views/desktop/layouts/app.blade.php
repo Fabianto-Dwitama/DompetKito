@@ -227,11 +227,11 @@
                     <p class="nav-label">Akun</p>
 
                     <nav class="nav-menu">
-                        <a href="{{ route('profile.edit') }}" class="nav-link">
+                        <a href="/profil" class="nav-link {{ request()->is('profil*') ? 'active' : '' }}">
                             Profil saya
                         </a>
 
-                        <form action="{{ route('logout') }}" method="POST">
+                        <form action="/logout" method="POST">
                             @csrf
 
                             <button type="submit" class="logout-button">
