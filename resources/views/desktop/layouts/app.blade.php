@@ -202,19 +202,23 @@
             <p class="nav-label">Menu utama</p>
 
             <nav class="nav-menu">
-                <a href="{{ route('dashboard') }}" class="nav-link">
+                <a href="/dashboard" class="nav-link {{ request()->is('dashboard') ? 'active' : '' }}">
                     Ringkasan
                 </a>
 
-                <a href="{{ route('transaksi.index') }}" class="nav-link {{ request()->routeIs('transaksi.*') ? 'active' : '' }}">
+                <a href="/transaksi" class="nav-link {{ request()->is('transaksi*') ? 'active' : '' }}">
                     Transaksi
                 </a>
 
-                <a href="#" class="nav-link">
+                <a href="/kantong" class="nav-link {{ request()->is('kantong*') ? 'active' : '' }}">
                     Kantong
                 </a>
 
-                <a href="#" class="nav-link">
+                <a href="/kategori" class="nav-link {{ request()->is('kategori*') ? 'active' : '' }}">
+                    Kategori
+                </a>
+
+                <a href="/laporan" class="nav-link {{ request()->is('laporan*') ? 'active' : '' }}">
                     Laporan
                 </a>
             </nav>
