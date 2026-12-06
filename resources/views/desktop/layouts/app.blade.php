@@ -206,7 +206,7 @@
                     Ringkasan
                 </a>
 
-                <a href="#" class="nav-link">
+                <a href="{{ route('transaksi.index') }}" class="nav-link {{ request()->routeIs('transaksi.*') ? 'active' : '' }}">
                     Transaksi
                 </a>
 
