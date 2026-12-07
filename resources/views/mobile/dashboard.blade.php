@@ -15,9 +15,16 @@
         {{-- Header Cokelat Espresso --}}
         <header class="bg-[#5C3419] text-white pt-6 pb-16 px-5 rounded-b-[32px] relative z-10">
             <div class="flex items-center justify-between mb-5">
-                <div>
-                    <span class="text-lg font-extrabold tracking-tight text-white">Dompet<span class="text-[#DFB88F]">Kito</span></span>
-                    <p class="text-[11px] text-[#E4D1BE]">Halo, {{ Auth::user()->name ?? 'Pengguna' }} 👋</p>
+                <div class="flex items-center gap-2.5">
+                    <img src="{{ asset('images/logo-dompetkito.jpeg') }}"
+                         alt="Logo DompetKito"
+                         class="w-9 h-9 rounded-xl object-cover bg-[#FBF9F6] p-0.5 shadow-sm shrink-0">
+                    <div>
+                        <span class="text-lg font-extrabold tracking-tight text-white block leading-tight">
+                            Dompet<span class="text-[#DFB88F]">Kito</span>
+                        </span>
+                        <p class="text-[11px] text-[#E4D1BE]">Halo, {{ Auth::user()->name ?? 'Pengguna' }}</p>
+                    </div>
                 </div>
 
                 <div class="flex items-center gap-2">
@@ -101,8 +108,7 @@
                 {{-- Pemasukan & Pengeluaran Bulan Ini --}}
                 <div class="grid grid-cols-2 gap-3">
                     <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-100">
-                        <div class="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <div class="text-[11px] font-semibold text-emerald-700">
                             <span>Pemasukan</span>
                         </div>
                         <p class="saldo-text text-sm font-extrabold text-emerald-700 mt-1 truncate"
@@ -112,8 +118,7 @@
                     </div>
 
                     <div class="p-3 rounded-2xl bg-rose-50 border border-rose-100">
-                        <div class="flex items-center gap-1.5 text-[11px] font-semibold text-rose-700">
-                            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                        <div class="text-[11px] font-semibold text-rose-700">
                             <span>Pengeluaran</span>
                         </div>
                         <p class="saldo-text text-sm font-extrabold text-rose-700 mt-1 truncate"
@@ -176,7 +181,7 @@
                         @foreach($kantongs->take(4) as $k)
                             <div class="bg-white rounded-2xl p-3.5 border border-[#EFE6DC] shadow-[0_2px_10px_rgba(92,52,25,0.06)]">
                                 <div class="flex items-center gap-2 mb-1.5">
-                                    <span class="w-7 h-7 rounded-lg bg-[#F5ECE2] text-[#5C3419] flex items-center justify-center text-xs font-extrabold">
+                                    <span class="w-8 h-8 rounded-xl bg-[#F5ECE2] text-[#5C3419] flex items-center justify-center text-xs font-extrabold shrink-0 overflow-hidden">
                                         <x-smart-icon :name="$k->nama" type="kantong" class="w-4 h-4" />
                                     </span>
                                     <p class="text-xs font-bold text-[#3B2314] truncate">{{ $k->nama }}</p>
@@ -236,7 +241,8 @@
         </main>
 
         {{-- Bottom Navigation Bar --}}
-        <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white/95 backdrop-blur-md border-t border-[#EFE6DC] px-6 py-2.5 flex items-center justify-between z-30">
+        <nav style="position: fixed; bottom: 0; left: 0; right: 0; margin: 0 auto; width: 100%; max-width: 448px; box-sizing: border-box;"
+             class="bg-white/95 backdrop-blur-md border-t border-[#EFE6DC] px-6 py-2.5 flex items-center justify-between z-30">
             <a href="{{ route('dashboard') }}?mode=mobile" class="flex flex-col items-center gap-1 text-[#5C3419]">
                 <div class="p-1.5 rounded-xl bg-[#F3E6D8]">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">

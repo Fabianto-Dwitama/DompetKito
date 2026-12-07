@@ -87,9 +87,11 @@
 @else
     {{-- KATEGORI & CATATAN TRANSAKSI --}}
     @if(str_contains($text, 'makan') || str_contains($text, 'minum') || str_contains($text, 'kopi') || str_contains($text, 'jajan') || str_contains($text, 'sarapan') || str_contains($text, 'nasi') || str_contains($text, 'konsumsi') || str_contains($text, 'warung') || str_contains($text, 'ayam') || str_contains($text, 'bakso') || str_contains($text, 'mie') || str_contains($text, 'snack') || str_contains($text, 'es '))
-        {{-- Makanan & Minuman --}}
+        {{-- Makanan & Minuman (Sendok & Garpu) --}}
         <svg class="{{ $class }}" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zm4-7v3m4-3v3m4-3v3"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 2v20"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
         </svg>
     @elseif(str_contains($text, 'bensin') || str_contains($text, 'transport') || str_contains($text, 'motor') || str_contains($text, 'mobil') || str_contains($text, 'ojek') || str_contains($text, 'grab') || str_contains($text, 'gojek') || str_contains($text, 'parkir') || str_contains($text, 'pertalite') || str_contains($text, 'pertamax'))
         {{-- Transportasi --}}
