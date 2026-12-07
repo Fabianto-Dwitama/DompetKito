@@ -5,330 +5,143 @@
 
 @section('content')
 <style>
-    .transaksi-grid {
-        display: grid;
-        grid-template-columns: 380px 1fr;
-        gap: 24px;
-        align-items: start;
-    }
-
-    @media (max-width: 1024px) {
-        .transaksi-grid {
-            grid-template-columns: 1fr;
-        }
-    }
-
-    .section-title {
-        font-size: 18px;
-        font-weight: bold;
-        margin: 0 0 6px;
-        color: #4b2926;
-    }
-
-    .section-subtitle {
-        font-size: 13px;
-        color: #8a7b73;
-        margin: 0 0 20px;
-    }
-
-    /* Form Catat Transaksi */
-    .form-group {
-        margin-bottom: 16px;
-    }
-
-    .form-label {
-        display: block;
-        font-size: 13px;
-        font-weight: bold;
-        margin-bottom: 6px;
-        color: #4b2926;
-    }
-
-    .form-control {
-        width: 100%;
-        padding: 11px 14px;
-        border: 1px solid #d9cbbd;
-        border-radius: 10px;
-        background: #ffffff;
-        color: #4b2926;
-        font-family: inherit;
-        font-size: 14px;
-        transition: border-color 0.2s;
-    }
-
-    .form-control:focus {
-        outline: none;
-        border-color: #4b2926;
-    }
-
-    .tipe-toggle {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-    }
-
-    .tipe-option input {
-        display: none;
-    }
-
-    .tipe-option label {
-        display: block;
-        text-align: center;
-        padding: 10px;
-        border: 1px solid #d9cbbd;
-        border-radius: 10px;
-        font-size: 13px;
-        font-weight: bold;
-        cursor: pointer;
-        background: #ffffff;
-        color: #8a7b73;
-        transition: all 0.2s;
-    }
-
-    .tipe-option input[value="pengeluaran"]:checked + label {
-        background: #fde8e8;
-        border-color: #e05252;
-        color: #b91c1c;
-    }
-
-    .tipe-option input[value="pemasukan"]:checked + label {
-        background: #def7ec;
-        border-color: #10b981;
-        color: #047857;
-    }
-
-    .btn-submit {
-        width: 100%;
-        padding: 12px;
-        border: none;
-        border-radius: 10px;
-        background: #4b2926;
-        color: #fffaf2;
-        font-family: inherit;
-        font-size: 14px;
-        font-weight: bold;
-        cursor: pointer;
-        margin-top: 6px;
-        transition: background 0.2s;
-    }
-
-    .btn-submit:hover {
-        background: #67413a;
-    }
-
-    /* Kotak Filter */
-    .filter-bar {
-        display: grid;
-        grid-template-columns: 1.5fr 1fr 1fr 1fr auto;
-        gap: 12px;
-        margin-bottom: 20px;
-        padding: 16px;
-        background: #f5f1e9;
-        border-radius: 14px;
-        border: 1px solid #e8dfd3;
-    }
-
-    @media (max-width: 1200px) {
-        .filter-bar {
-            grid-template-columns: 1fr 1fr;
-        }
-    }
-
-    .btn-filter {
-        padding: 11px 18px;
-        border: none;
-        border-radius: 10px;
-        background: #5a3532;
-        color: #fffaf2;
-        font-family: inherit;
-        font-size: 13px;
-        font-weight: bold;
-        cursor: pointer;
-    }
-
-    .btn-filter:hover {
-        background: #70433c;
-    }
-
-    /* Tabel Riwayat */
-    .table-wrapper {
-        overflow-x: auto;
-    }
-
-    .riwayat-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 14px;
-    }
-
-    .riwayat-table th {
-        text-align: left;
-        padding: 12px 14px;
-        border-bottom: 2px solid #e8dfd3;
-        color: #8a7b73;
-        font-size: 12px;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-    }
-
-    .riwayat-table td {
-        padding: 14px;
-        border-bottom: 1px solid #f0e8dd;
-        vertical-align: middle;
-    }
-
-    .riwayat-table tr:hover td {
-        background: #faf6f0;
-    }
-
-    .badge-kantong {
-        display: inline-block;
-        padding: 4px 10px;
-        border-radius: 20px;
-        font-size: 12px;
-        background: #f3e6d8;
-        color: #5c3419;
-        font-weight: bold;
-    }
-
-    .badge-kategori {
-        display: inline-block;
-        padding: 4px 10px;
-        border-radius: 8px;
-        font-size: 12px;
-        background: #f5f1e9;
-        color: #6e4d38;
-    }
-
-    .nominal-keluar {
-        color: #dc2626;
-        font-weight: bold;
-        white-space: nowrap;
-    }
-
-    .nominal-masuk {
-        color: #059669;
-        font-weight: bold;
-        white-space: nowrap;
-    }
-
-    .aksi-group {
-        display: flex;
-        gap: 8px;
-    }
-
-    .btn-aksi {
-        padding: 6px 10px;
-        border-radius: 8px;
-        font-size: 12px;
-        border: 1px solid #d9cbbd;
-        background: #ffffff;
-        color: #4b2926;
-        cursor: pointer;
-    }
-
-    .btn-aksi.hapus {
-        border-color: #fecaca;
-        color: #dc2626;
-    }
+    .transaksi-grid { display: grid; grid-template-columns: 370px 1fr; gap: 24px; align-items: start; }
+    @media (max-width: 1024px) { .transaksi-grid { grid-template-columns: 1fr; } }
+    .section-title { font-size: 18px; font-weight: bold; margin: 0 0 6px; color: #4b2926; }
+    .section-subtitle { font-size: 13px; color: #8a7b73; margin: 0 0 20px; }
+    .form-group { margin-bottom: 14px; }
+    .form-label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #4b2926; }
+    .form-control { width: 100%; padding: 10px 13px; border: 1px solid #d9cbbd; border-radius: 10px; background: #fff; color: #4b2926; font-family: inherit; font-size: 13px; }
+    .form-control:focus { outline: none; border-color: #4b2926; }
+    .btn-submit { width: 100%; padding: 12px; border: none; border-radius: 10px; background: #4b2926; color: #fffaf2; font-family: inherit; font-size: 14px; font-weight: bold; cursor: pointer; margin-top: 6px; }
+    .btn-submit:hover { background: #67413a; }
+    .btn-cancel { width: 100%; padding: 10px; border: 1px solid #d9cbbd; border-radius: 10px; background: #fff; color: #6e4d38; font-family: inherit; font-size: 13px; font-weight: bold; cursor: pointer; margin-top: 8px; display: none; }
+    .alert-ok { padding: 12px 16px; border-radius: 12px; background: #def7ec; color: #047857; margin-bottom: 18px; font-size: 14px; font-weight: bold; }
+    .alert-err { padding: 12px 16px; border-radius: 12px; background: #fde8e8; color: #b91c1c; margin-bottom: 18px; font-size: 14px; font-weight: bold; }
+    .filter-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; padding: 14px; background: #f5f1e9; border-radius: 14px; border: 1px solid #e8dfd3; }
+    @media (max-width: 1200px) { .filter-bar { grid-template-columns: 1fr 1fr; } }
+    .filter-actions { display: flex; gap: 8px; }
+    .btn-filter { flex: 1; padding: 10px 14px; border: none; border-radius: 10px; background: #5a3532; color: #fffaf2; font-family: inherit; font-size: 13px; font-weight: bold; cursor: pointer; }
+    .btn-reset { padding: 10px 14px; border-radius: 10px; border: 1px solid #d9cbbd; background: #fff; color: #4b2926; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; }
+    .summary-strip { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 16px; padding: 12px 16px; background: #faf6f0; border-radius: 12px; border: 1px solid #e8dfd3; font-size: 13px; }
+    .table-wrapper { overflow-x: auto; }
+    .riwayat-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .riwayat-table th { text-align: left; padding: 11px 12px; border-bottom: 2px solid #e8dfd3; color: #8a7b73; font-size: 11px; text-transform: uppercase; }
+    .riwayat-table td { padding: 12px; border-bottom: 1px solid #f0e8dd; vertical-align: middle; }
+    .badge-kantong { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 11px; background: #f3e6d8; color: #5c3419; font-weight: bold; }
+    .badge-kategori { display: inline-block; padding: 4px 10px; border-radius: 8px; font-size: 11px; background: #f5f1e9; color: #6e4d38; }
+    .nominal-keluar { color: #dc2626; font-weight: bold; white-space: nowrap; }
+    .nominal-masuk { color: #059669; font-weight: bold; white-space: nowrap; }
+    .aksi-group { display: flex; gap: 6px; }
+    .btn-aksi { padding: 5px 10px; border-radius: 8px; font-size: 12px; border: 1px solid #d9cbbd; background: #fff; color: #4b2926; cursor: pointer; }
+    .btn-aksi.hapus { border-color: #fecaca; color: #dc2626; }
 </style>
 
+@if(session('success'))
+    <div class="alert-ok">{{ session('success') }}</div>
+@endif
+@if($errors->any())
+    <div class="alert-err">{{ $errors->first() }}</div>
+@endif
+
 <div class="transaksi-grid">
-    <!-- KOLOM KIRI: Form Catat Transaksi -->
     <div class="content-card">
-        <h3 class="section-title">Catat Transaksi Baru</h3>
-        <p class="section-subtitle">Tambahkan pemasukan atau pengeluaran ke kantong dana Anda.</p>
+        <h3 class="section-title" id="trx-form-title">Catat Transaksi Baru</h3>
+        <p class="section-subtitle" id="trx-form-sub">Saldo kantong otomatis menyesuaikan saat disimpan.</p>
 
-        <form action="#" method="POST">
+        <form action="{{ route('transaksi.store') }}" method="POST" id="form-transaksi">
             @csrf
+            <span id="trx-method"></span>
 
             <div class="form-group">
-                <label class="form-label">Jenis Transaksi</label>
-                <div class="tipe-toggle">
-                    <div class="tipe-option">
-                        <input type="radio" name="tipe" id="tipe_pengeluaran" value="pengeluaran" checked>
-                        <label for="tipe_pengeluaran">Pengeluaran</label>
-                    </div>
-                    <div class="tipe-option">
-                        <input type="radio" name="tipe" id="tipe_pemasukan" value="pemasukan">
-                        <label for="tipe_pemasukan">Pemasukan</label>
-                    </div>
-                </div>
-            </div>
-
-            <div class="form-group">
-                <label class="form-label" for="judul">Judul / Keterangan</label>
-                <input type="text" id="judul" name="judul" class="form-control" placeholder="Contoh: Makan Siang, Uang Bulanan" required>
-            </div>
-
-            <div class="form-group">
-                <label class="form-label" for="nominal">Nominal (Rp)</label>
-                <input type="number" id="nominal" name="nominal" class="form-control" placeholder="Contoh: 25000" min="1" required>
+                <label class="form-label" for="tanggal_transaksi">Tanggal Transaksi</label>
+                <input type="date" id="tanggal_transaksi" name="tanggal_transaksi" class="form-control" value="{{ old('tanggal_transaksi', date('Y-m-d')) }}" required>
             </div>
 
             <div class="form-group">
                 <label class="form-label" for="kantong_id">Kantong Dana</label>
                 <select id="kantong_id" name="kantong_id" class="form-control" required>
                     <option value="">-- Pilih Kantong --</option>
-                    <option value="1">Kantong Harian</option>
-                    <option value="2">Rekening Utama</option>
-                    <option value="3">Tabungan Darurat</option>
+                    @foreach($kantongs as $k)
+                        <option value="{{ $k->id }}" {{ old('kantong_id') == $k->id ? 'selected' : '' }}>
+                            {{ $k->nama }} (Rp {{ number_format($k->saldo, 0, ',', '.') }})
+                        </option>
+                    @endforeach
                 </select>
             </div>
 
             <div class="form-group">
-                <label class="form-label" for="kategori_id">Kategori</label>
+                <label class="form-label" for="kategori_id">Kategori (Pemasukan / Pengeluaran)</label>
                 <select id="kategori_id" name="kategori_id" class="form-control" required>
                     <option value="">-- Pilih Kategori --</option>
-                    <option value="1">Makanan & Minuman</option>
-                    <option value="2">Transportasi</option>
-                    <option value="3">Uang Saku / Gaji</option>
-                    <option value="4">Kebutuhan Kuliah</option>
+                    @foreach($kategoris as $kat)
+                        <option value="{{ $kat->id }}" {{ old('kategori_id') == $kat->id ? 'selected' : '' }}>
+                            [{{ ucfirst($kat->jenis) }}] {{ $kat->nama }}
+                        </option>
+                    @endforeach
                 </select>
             </div>
 
             <div class="form-group">
-                <label class="form-label" for="tanggal">Tanggal Transaksi</label>
-                <input type="date" id="tanggal" name="tanggal" class="form-control" value="{{ date('Y-m-d') }}" required>
+                <label class="form-label" for="nominal">Nominal (Rp)</label>
+                <input type="number" id="nominal" name="nominal" class="form-control" value="{{ old('nominal') }}" placeholder="Contoh: 25000" min="1" required>
             </div>
 
-            <button type="submit" class="btn-submit">+ Simpan Transaksi</button>
+            <div class="form-group">
+                <label class="form-label" for="catatan">Catatan (Opsional)</label>
+                <input type="text" id="catatan" name="catatan" class="form-control" value="{{ old('catatan') }}" placeholder="Contoh: Makan siang, Uang saku">
+            </div>
+
+            <button type="submit" class="btn-submit" id="btn-simpan-trx">+ Simpan Transaksi</button>
+            <button type="button" class="btn-cancel" id="btn-batal-trx" onclick="resetFormTrx()">Batal Edit</button>
         </form>
     </div>
 
-    <!-- KOLOM KANAN: Kotak Filter & Tabel Riwayat -->
-    <div class="content-card">
+        <div class="content-card">
         <h3 class="section-title">Riwayat Transaksi</h3>
-        <p class="section-subtitle">Pantau seluruh catatan arus kas Anda berdasarkan filter di bawah.</p>
+        <p class="section-subtitle">Saring riwayat berdasarkan rentang tanggal, kantong, kategori, atau jenis.</p>
 
-        <!-- Kotak Filter -->
-        <form action="" method="GET" class="filter-bar">
-            <input type="text" name="search" class="form-control" placeholder="Cari keterangan transaksi..." value="{{ request('search') }}">
+        <form action="{{ route('transaksi.index') }}" method="GET" class="filter-bar">
+            <input type="date" name="tanggal_mulai" class="form-control" value="{{ request('tanggal_mulai') }}" title="Tanggal Mulai">
+            <input type="date" name="tanggal_selesai" class="form-control" value="{{ request('tanggal_selesai') }}" title="Tanggal Selesai">
 
-            <select name="tipe" class="form-control">
-                <option value="">Semua Tipe</option>
-                <option value="pemasukan" {{ request('tipe') == 'pemasukan' ? 'selected' : '' }}>Pemasukan</option>
-                <option value="pengeluaran" {{ request('tipe') == 'pengeluaran' ? 'selected' : '' }}>Pengeluaran</option>
-            </select>
-
-            <select name="kantong" class="form-control">
+            <select name="kantong_id" class="form-control">
                 <option value="">Semua Kantong</option>
-                <option value="1">Kantong Harian</option>
-                <option value="2">Rekening Utama</option>
+                @foreach($kantongs as $k)
+                    <option value="{{ $k->id }}" {{ request('kantong_id') == $k->id ? 'selected' : '' }}>{{ $k->nama }}</option>
+                @endforeach
             </select>
 
-            <input type="date" name="tanggal" class="form-control" value="{{ request('tanggal') }}">
+            <select name="kategori_id" class="form-control">
+                <option value="">Semua Kategori</option>
+                @foreach($kategoris as $kat)
+                    <option value="{{ $kat->id }}" {{ request('kategori_id') == $kat->id ? 'selected' : '' }}>{{ $kat->nama }}</option>
+                @endforeach
+            </select>
 
-            <button type="submit" class="btn-filter">Filter</button>
+            <select name="jenis" class="form-control">
+                <option value="">Semua Jenis</option>
+                <option value="pemasukan" {{ request('jenis') == 'pemasukan' ? 'selected' : '' }}>Pemasukan</option>
+                <option value="pengeluaran" {{ request('jenis') == 'pengeluaran' ? 'selected' : '' }}>Pengeluaran</option>
+            </select>
+
+            <div class="filter-actions">
+                <button type="submit" class="btn-filter">Filter</button>
+                <a href="{{ route('transaksi.index') }}" class="btn-reset">Reset</a>
+            </div>
         </form>
 
-        <!-- Tabel Riwayat Transaksi -->
+        <div class="summary-strip">
+            <span>Total Pemasukan: <strong style="color: #059669;">+ Rp {{ number_format($totalPemasukan ?? 0, 0, ',', '.') }}</strong></span>
+            <span>Total Pengeluaran: <strong style="color: #dc2626;">- Rp {{ number_format($totalPengeluaran ?? 0, 0, ',', '.') }}</strong></span>
+        </div>
+
         <div class="table-wrapper">
             <table class="riwayat-table">
                 <thead>
                     <tr>
                         <th>Tanggal</th>
-                        <th>Keterangan</th>
+                        <th>Catatan</th>
                         <th>Kategori</th>
                         <th>Kantong</th>
                         <th>Nominal</th>
@@ -336,48 +149,65 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>03 Des 2026</td>
-                        <td><strong>Makan Siang</strong></td>
-                        <td><span class="badge-kategori">Makanan & Minuman</span></td>
-                        <td><span class="badge-kantong">Kantong Harian</span></td>
-                        <td class="nominal-keluar">- Rp 25.000</td>
-                        <td>
-                            <div class="aksi-group">
-                                <button type="button" class="btn-aksi">Edit</button>
-                                <button type="button" class="btn-aksi hapus">Hapus</button>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>03 Des 2026</td>
-                        <td><strong>Isi Bensin</strong></td>
-                        <td><span class="badge-kategori">Transportasi</span></td>
-                        <td><span class="badge-kantong">Kantong Harian</span></td>
-                        <td class="nominal-keluar">- Rp 40.000</td>
-                        <td>
-                            <div class="aksi-group">
-                                <button type="button" class="btn-aksi">Edit</button>
-                                <button type="button" class="btn-aksi hapus">Hapus</button>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>01 Des 2026</td>
-                        <td><strong>Uang Bulanan</strong></td>
-                        <td><span class="badge-kategori">Uang Saku / Gaji</span></td>
-                        <td><span class="badge-kantong">Rekening Utama</span></td>
-                        <td class="nominal-masuk">+ Rp 1.500.000</td>
-                        <td>
-                            <div class="aksi-group">
-                                <button type="button" class="btn-aksi">Edit</button>
-                                <button type="button" class="btn-aksi hapus">Hapus</button>
-                            </div>
-                        </td>
-                    </tr>
+                    @forelse($transaksis as $t)
+                        <tr>
+                            <td>{{ $t->tanggal_transaksi->format('d M Y') }}</td>
+                            <td><strong>{{ $t->catatan ?: '-' }}</strong></td>
+                            <td><span class="badge-kategori">{{ $t->kategori->nama ?? '-' }}</span></td>
+                            <td><span class="badge-kantong">{{ $t->kantong->nama ?? '-' }}</span></td>
+                            <td class="{{ $t->jenis === 'pemasukan' ? 'nominal-masuk' : 'nominal-keluar' }}">
+                                {{ $t->jenis === 'pemasukan' ? '+' : '-' }} Rp {{ number_format($t->nominal, 0, ',', '.') }}
+                            </td>
+                            <td>
+                                <div class="aksi-group">
+                                    <button type="button" class="btn-aksi"
+                                        onclick="editTrx('{{ route('transaksi.update', $t->id) }}', '{{ $t->tanggal_transaksi->format('Y-m-d') }}', '{{ $t->kantong_id }}', '{{ $t->kategori_id }}', {{ (int) $t->nominal }}, '{{ addslashes($t->catatan ?? '') }}')">
+                                        Edit
+                                    </button>
+                                    <form action="{{ route('transaksi.destroy', $t->id) }}" method="POST" style="margin: 0;" onsubmit="return confirm('Hapus transaksi ini? Saldo kantong akan disesuaikan kembali.')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn-aksi hapus">Hapus</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="6" style="text-align: center; color: #8a7b73; padding: 24px;">
+                                Belum ada riwayat transaksi. Catat transaksi pertama Anda di formulir sebelah kiri.
+                            </td>
+                        </tr>
+                    @endforelse
                 </tbody>
             </table>
         </div>
     </div>
 </div>
+
+<script>
+    function editTrx(updateUrl, tanggal, kantongId, kategoriId, nominal, catatan) {
+        document.getElementById('trx-form-title').innerText = 'Edit Transaksi';
+        document.getElementById('trx-form-sub').innerText = 'Perbarui data transaksi terpilih.';
+        document.getElementById('form-transaksi').action = updateUrl;
+        document.getElementById('trx-method').innerHTML = '<input type="hidden" name="_method" value="PUT">';
+        document.getElementById('tanggal_transaksi').value = tanggal;
+        document.getElementById('kantong_id').value = kantongId;
+        document.getElementById('kategori_id').value = kategoriId;
+        document.getElementById('nominal').value = nominal;
+        document.getElementById('catatan').value = catatan;
+        document.getElementById('btn-simpan-trx').innerText = 'Simpan Perubahan';
+        document.getElementById('btn-batal-trx').style.display = 'block';
+    }
+
+    function resetFormTrx() {
+        document.getElementById('trx-form-title').innerText = 'Catat Transaksi Baru';
+        document.getElementById('trx-form-sub').innerText = 'Saldo kantong otomatis menyesuaikan saat disimpan.';
+        document.getElementById('form-transaksi').action = "{{ route('transaksi.store') }}";
+        document.getElementById('trx-method').innerHTML = '';
+        document.getElementById('form-transaksi').reset();
+        document.getElementById('btn-simpan-trx').innerText = '+ Simpan Transaksi';
+        document.getElementById('btn-batal-trx').style.display = 'none';
+    }
+</script>
 @endsection
