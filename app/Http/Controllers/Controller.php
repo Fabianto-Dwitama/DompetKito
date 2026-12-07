@@ -24,6 +24,12 @@ abstract class Controller
             $prefix = $isMobile ? 'mobile' : 'desktop';
         }
 
-        return view("{$prefix}.{$viewName}", $data);
+        // 4. Fallback ke folder mobile jika file di folder desktop belum dibuat
+        $viewPath = "{$prefix}.{$viewName}";
+        if (!view()->exists($viewPath)) {
+            $viewPath = "mobile.{$viewName}";
+        }
+
+        return view($viewPath, $data);
     }
 }

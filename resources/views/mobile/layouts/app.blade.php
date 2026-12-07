@@ -6,13 +6,14 @@
     <title>@yield('title', 'DompetKito')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-[#EDE7DF] text-[#3B2314] antialiased selection:bg-[#5C3419] selection:text-white">
+<body class="min-h-screen text-[#3B2314] antialiased selection:bg-[#5C3419] selection:text-white"
+      style="margin: 0; background-color: #2A170B;">
 
     {{-- Kontainer Layar HP --}}
-    <div class="min-h-screen max-w-md mx-auto bg-[#FBF9F6] shadow-xl relative flex flex-col">
+    <div style="min-height: 100vh; max-width: 448px; margin: 0 auto; position: relative; overflow-x: hidden; background-color: #FBF9F6; background-image: linear-gradient(rgba(251, 249, 246, 0.45), rgba(251, 249, 246, 0.55)), url('{{ asset('images/wallet-login.png') }}'); background-size: cover; background-position: center; background-repeat: no-repeat; box-shadow: 0 0 60px rgba(0,0,0,0.45); display: flex; flex-direction: column;">
 
         {{-- Area Konten Utama --}}
-        <main class="flex-1 pb-24">
+        <main class="flex-1 pb-24 relative z-10">
             @yield('content')
         </main>
 
