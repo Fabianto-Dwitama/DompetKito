@@ -6,14 +6,16 @@
     <title>Panel Admin - DompetKito</title>
     <style>
         * { box-sizing: border-box; }
-        body { margin: 0; font-family: Georgia, "Times New Roman", serif; background: #f5f1e9; color: #4b2926; }
-        .admin-nav { background: #4b2926; color: #fffaf2; padding: 16px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
-        .brand { font-size: 22px; font-weight: bold; display: flex; align-items: center; gap: 10px; }
-        .badge-admin { font-size: 11px; background: #e4c99e; color: #4b2926; padding: 3px 10px; border-radius: 20px; letter-spacing: 0.5px; text-transform: uppercase; }
+        body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: #FBF9F6; color: #3B2314; }
+        .admin-nav { background: #5C3419; color: #FFFFFF; padding: 16px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; box-shadow: 0 4px 20px rgba(59, 35, 20, 0.1); }
+        .brand { font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+        .brand-logo-box { width: 34px; height: 34px; border-radius: 10px; background: #DFB88F; color: #3B2314; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; }
+        .brand span.kito { color: #DFB88F; }
+        .badge-admin { font-size: 11px; font-weight: 700; background: #F3E6D8; color: #5C3419; padding: 3px 10px; border-radius: 99px; letter-spacing: 0.4px; text-transform: uppercase; }
         .nav-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-        .nav-btn { padding: 8px 14px; border-radius: 10px; font-size: 13px; font-family: inherit; text-decoration: none; border: 1px solid rgba(255,250,242,0.28); color: #fffaf2; background: transparent; cursor: pointer; }
-        .nav-btn:hover { background: rgba(255,250,242,0.12); }
-        .nav-btn.logout { background: #7f2d2d; border-color: #9b3b3b; }
+        .nav-btn { padding: 8px 14px; border-radius: 12px; font-size: 13px; font-weight: 600; font-family: inherit; text-decoration: none; border: 1px solid rgba(243,230,216,0.28); color: #F3E6D8; background: transparent; cursor: pointer; }
+        .nav-btn:hover { background: rgba(255,255,255,0.1); color: #FFFFFF; }
+        .nav-btn.logout { background: #7F2D2D; border-color: #9B3B3B; color: #FFFFFF; }
 
         .container { max-width: 1200px; margin: 28px auto; padding: 0 20px; }
         .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
@@ -79,7 +81,8 @@
 <body>
     <header class="admin-nav">
         <div class="brand">
-            <span>DompetKito</span>
+            <div class="brand-logo-box">D</div>
+            <div>Dompet<span class="kito">Kito</span></div>
             <span class="badge-admin">Admin Panel</span>
         </div>
         <div class="nav-actions">

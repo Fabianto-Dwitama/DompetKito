@@ -7,30 +7,37 @@
 <style>
     .kategori-layout { display: grid; grid-template-columns: 360px 1fr; gap: 24px; align-items: start; }
     @media (max-width: 1024px) { .kategori-layout { grid-template-columns: 1fr; } }
-    .section-title { font-size: 18px; font-weight: bold; margin: 0 0 6px; color: #4b2926; }
-    .section-subtitle { font-size: 13px; color: #8a7b73; margin: 0 0 20px; }
+    .section-title { font-size: 18px; font-weight: 800; margin: 0 0 6px; color: #3B2314; }
+    .section-subtitle { font-size: 13px; color: #8C6D58; margin: 0 0 20px; }
     .form-group { margin-bottom: 16px; }
-    .form-label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #4b2926; }
-    .form-control { width: 100%; padding: 11px 14px; border: 1px solid #d9cbbd; border-radius: 10px; background: #fff; color: #4b2926; font-family: inherit; font-size: 14px; }
-    .btn-primary { width: 100%; padding: 12px; border: none; border-radius: 10px; background: #4b2926; color: #fffaf2; font-family: inherit; font-size: 14px; font-weight: bold; cursor: pointer; }
-    .btn-primary:hover { background: #67413a; }
-    .btn-secondary { width: 100%; padding: 10px; border: 1px solid #d9cbbd; border-radius: 10px; background: #fff; color: #6e4d38; font-family: inherit; font-size: 13px; font-weight: bold; cursor: pointer; margin-top: 8px; display: none; }
-    .alert-ok { padding: 12px 16px; border-radius: 12px; background: #def7ec; color: #047857; margin-bottom: 18px; font-size: 14px; font-weight: bold; }
-    .alert-err { padding: 12px 16px; border-radius: 12px; background: #fde8e8; color: #b91c1c; margin-bottom: 18px; font-size: 14px; font-weight: bold; }
-    .tab-header { display: flex; gap: 10px; border-bottom: 2px solid #e8dfd3; padding-bottom: 14px; margin-bottom: 20px; }
-    .tab-btn { padding: 10px 20px; border-radius: 10px; border: 1px solid #d9cbbd; background: #f5f1e9; color: #6e4d38; font-family: inherit; font-size: 14px; font-weight: bold; cursor: pointer; }
-    .tab-btn.active { background: #4b2926; color: #fffaf2; border-color: #4b2926; }
+    .form-label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #3B2314; }
+    .form-control { width: 100%; padding: 11px 14px; border: 1px solid #EADFD3; border-radius: 12px; background: #FBF9F6; color: #3B2314; font-family: inherit; font-size: 14px; }
+    .form-control:focus { outline: none; border-color: #5C3419; background: #FFFFFF; }
+    .btn-primary { width: 100%; padding: 12px; border: none; border-radius: 12px; background: #5C3419; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .btn-primary:hover { background: #472813; }
+    .btn-secondary { width: 100%; padding: 10px; border: 1px solid #EADFD3; border-radius: 12px; background: #FFFFFF; color: #6E4D38; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 8px; display: none; }
+    .alert-ok { padding: 12px 16px; border-radius: 14px; background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46; margin-bottom: 18px; font-size: 13px; font-weight: 600; }
+    .alert-err { padding: 12px 16px; border-radius: 14px; background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; margin-bottom: 18px; font-size: 13px; font-weight: 600; }
+
+    .tab-header { display: inline-flex; gap: 6px; background: #F3E6D8; padding: 6px; border-radius: 14px; margin-bottom: 22px; }
+    .tab-btn { padding: 9px 18px; border-radius: 10px; border: none; background: transparent; color: #7A543E; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.15s; }
+    .tab-btn.active { background: #5C3419; color: #FFFFFF; box-shadow: 0 2px 8px rgba(59, 35, 20, 0.15); }
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
-    .kategori-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
-    .kategori-card { background: #fff; border: 1px solid #e8dfd3; border-radius: 14px; padding: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+    .kategori-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 14px; }
+    .kategori-card { background: #FFFFFF; border: 1px solid #EADFD3; border-radius: 16px; padding: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .kategori-info { display: flex; align-items: center; gap: 12px; }
-    .kategori-emoji { width: 40px; height: 40px; border-radius: 10px; background: #f3e6d8; display: flex; align-items: center; justify-content: center; font-size: 18px; }
-    .kategori-nama { font-size: 14px; font-weight: bold; color: #4b2926; margin: 0 0 2px; }
-    .kategori-sub { font-size: 11px; color: #8a7b73; }
+    .kat-icon { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .kat-icon.keluar { background: #FEF2F2; color: #DC2626; }
+    .kat-icon.masuk { background: #ECFDF5; color: #059669; }
+    .kat-icon svg { width: 20px; height: 20px; }
+    .kategori-nama { font-size: 14px; font-weight: 700; color: #3B2314; margin: 0 0 2px; }
+    .kategori-sub { font-size: 11px; color: #8C6D58; font-weight: 600; }
     .kategori-btns { display: flex; flex-direction: column; gap: 4px; }
-    .btn-mini { padding: 4px 10px; border-radius: 6px; font-size: 11px; border: 1px solid #d9cbbd; background: #fffdf9; color: #4b2926; cursor: pointer; width: 100%; }
-    .btn-mini.hapus { border-color: #fecaca; color: #dc2626; }
+    .btn-mini { padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; border: 1px solid #EADFD3; background: #FBF9F6; color: #3B2314; cursor: pointer; width: 100%; }
+    .btn-mini:hover { background: #F3E6D8; }
+    .btn-mini.hapus { border-color: #FECACA; background: #FEF2F2; color: #DC2626; }
 </style>
 
 @if(session('success'))
@@ -62,7 +69,7 @@
                 <input type="text" id="kat_nama" name="nama" class="form-control" placeholder="Contoh: Makanan, Gaji, Transportasi" required>
             </div>
 
-            <button type="submit" class="btn-primary" id="btn-simpan-kat">+ Simpan Kategori</button>
+            <button type="submit" class="btn-primary" id="btn-simpan-kat">Simpan Kategori</button>
             <button type="button" class="btn-secondary" id="btn-batal-kat" onclick="resetFormKategori()">Batal Edit</button>
         </form>
     </div>
@@ -70,10 +77,10 @@
         <div class="content-card">
         <div class="tab-header">
             <button type="button" class="tab-btn active" id="btn-tab-pengeluaran" onclick="switchTab('pengeluaran')">
-                Kategori Pengeluaran ({{ $kategoriPengeluaran->count() }})
+                Pengeluaran ({{ $kategoriPengeluaran->count() }})
             </button>
             <button type="button" class="tab-btn" id="btn-tab-pemasukan" onclick="switchTab('pemasukan')">
-                Kategori Pemasukan ({{ $kategoriPemasukan->count() }})
+                Pemasukan ({{ $kategoriPemasukan->count() }})
             </button>
         </div>
 
@@ -82,7 +89,11 @@
                 @forelse($kategoriPengeluaran as $kat)
                     <div class="kategori-card">
                         <div class="kategori-info">
-                            <div class="kategori-emoji">💸</div>
+                            <div class="kat-icon keluar">
+                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                                </svg>
+                            </div>
                             <div>
                                 <p class="kategori-nama">{{ $kat->nama }}</p>
                                 <span class="kategori-sub">Pengeluaran</span>
@@ -98,7 +109,7 @@
                         </div>
                     </div>
                 @empty
-                    <p style="color: #8a7b73; font-size: 14px;">Belum ada kategori pengeluaran.</p>
+                    <p style="color: #8C6D58; font-size: 14px;">Belum ada kategori pengeluaran.</p>
                 @endforelse
             </div>
         </div>
@@ -108,7 +119,11 @@
                 @forelse($kategoriPemasukan as $kat)
                     <div class="kategori-card">
                         <div class="kategori-info">
-                            <div class="kategori-emoji">💰</div>
+                            <div class="kat-icon masuk">
+                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                                </svg>
+                            </div>
                             <div>
                                 <p class="kategori-nama">{{ $kat->nama }}</p>
                                 <span class="kategori-sub">Pemasukan</span>
@@ -124,7 +139,7 @@
                         </div>
                     </div>
                 @empty
-                    <p style="color: #8a7b73; font-size: 14px;">Belum ada kategori pemasukan.</p>
+                    <p style="color: #8C6D58; font-size: 14px;">Belum ada kategori pemasukan.</p>
                 @endforelse
             </div>
         </div>
@@ -161,7 +176,7 @@
         document.getElementById('form-kategori').action = "{{ route('kategori.store') }}";
         document.getElementById('kat-method-placeholder').innerHTML = '';
         document.getElementById('form-kategori').reset();
-        document.getElementById('btn-simpan-kat').innerText = '+ Simpan Kategori';
+        document.getElementById('btn-simpan-kat').innerText = 'Simpan Kategori';
         document.getElementById('btn-batal-kat').style.display = 'none';
     }
 </script>

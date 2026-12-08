@@ -7,34 +7,39 @@
 <style>
     .transaksi-grid { display: grid; grid-template-columns: 370px 1fr; gap: 24px; align-items: start; }
     @media (max-width: 1024px) { .transaksi-grid { grid-template-columns: 1fr; } }
-    .section-title { font-size: 18px; font-weight: bold; margin: 0 0 6px; color: #4b2926; }
-    .section-subtitle { font-size: 13px; color: #8a7b73; margin: 0 0 20px; }
+    .section-title { font-size: 18px; font-weight: 800; margin: 0 0 6px; color: #3B2314; }
+    .section-subtitle { font-size: 13px; color: #8C6D58; margin: 0 0 20px; }
     .form-group { margin-bottom: 14px; }
-    .form-label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #4b2926; }
-    .form-control { width: 100%; padding: 10px 13px; border: 1px solid #d9cbbd; border-radius: 10px; background: #fff; color: #4b2926; font-family: inherit; font-size: 13px; }
-    .form-control:focus { outline: none; border-color: #4b2926; }
-    .btn-submit { width: 100%; padding: 12px; border: none; border-radius: 10px; background: #4b2926; color: #fffaf2; font-family: inherit; font-size: 14px; font-weight: bold; cursor: pointer; margin-top: 6px; }
-    .btn-submit:hover { background: #67413a; }
-    .btn-cancel { width: 100%; padding: 10px; border: 1px solid #d9cbbd; border-radius: 10px; background: #fff; color: #6e4d38; font-family: inherit; font-size: 13px; font-weight: bold; cursor: pointer; margin-top: 8px; display: none; }
-    .alert-ok { padding: 12px 16px; border-radius: 12px; background: #def7ec; color: #047857; margin-bottom: 18px; font-size: 14px; font-weight: bold; }
-    .alert-err { padding: 12px 16px; border-radius: 12px; background: #fde8e8; color: #b91c1c; margin-bottom: 18px; font-size: 14px; font-weight: bold; }
-    .filter-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; padding: 14px; background: #f5f1e9; border-radius: 14px; border: 1px solid #e8dfd3; }
+    .form-label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #3B2314; }
+    .form-control { width: 100%; padding: 10px 13px; border: 1px solid #EADFD3; border-radius: 12px; background: #FBF9F6; color: #3B2314; font-family: inherit; font-size: 13px; }
+    .form-control:focus { outline: none; border-color: #5C3419; background: #FFFFFF; }
+    .btn-submit { width: 100%; padding: 12px; border: none; border-radius: 12px; background: #5C3419; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+    .btn-submit:hover { background: #472813; }
+    .btn-cancel { width: 100%; padding: 10px; border: 1px solid #EADFD3; border-radius: 12px; background: #FFFFFF; color: #6E4D38; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 8px; display: none; }
+    .alert-ok { padding: 12px 16px; border-radius: 14px; background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46; margin-bottom: 18px; font-size: 13px; font-weight: 600; }
+    .alert-err { padding: 12px 16px; border-radius: 14px; background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; margin-bottom: 18px; font-size: 13px; font-weight: 600; }
+
+    .filter-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; padding: 14px; background: #FBF9F6; border-radius: 16px; border: 1px solid #EADFD3; }
     @media (max-width: 1200px) { .filter-bar { grid-template-columns: 1fr 1fr; } }
     .filter-actions { display: flex; gap: 8px; }
-    .btn-filter { flex: 1; padding: 10px 14px; border: none; border-radius: 10px; background: #5a3532; color: #fffaf2; font-family: inherit; font-size: 13px; font-weight: bold; cursor: pointer; }
-    .btn-reset { padding: 10px 14px; border-radius: 10px; border: 1px solid #d9cbbd; background: #fff; color: #4b2926; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; }
-    .summary-strip { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 16px; padding: 12px 16px; background: #faf6f0; border-radius: 12px; border: 1px solid #e8dfd3; font-size: 13px; }
+    .btn-filter { flex: 1; padding: 10px 14px; border: none; border-radius: 12px; background: #5C3419; color: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn-filter:hover { background: #472813; }
+    .btn-reset { padding: 10px 14px; border-radius: 12px; border: 1px solid #EADFD3; background: #FFFFFF; color: #3B2314; font-size: 13px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; }
+
+    .summary-strip { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 16px; padding: 12px 16px; background: #F3E6D8; border-radius: 14px; border: 1px solid #E2CEB8; font-size: 13px; color: #3B2314; }
     .table-wrapper { overflow-x: auto; }
     .riwayat-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    .riwayat-table th { text-align: left; padding: 11px 12px; border-bottom: 2px solid #e8dfd3; color: #8a7b73; font-size: 11px; text-transform: uppercase; }
-    .riwayat-table td { padding: 12px; border-bottom: 1px solid #f0e8dd; vertical-align: middle; }
-    .badge-kantong { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 11px; background: #f3e6d8; color: #5c3419; font-weight: bold; }
-    .badge-kategori { display: inline-block; padding: 4px 10px; border-radius: 8px; font-size: 11px; background: #f5f1e9; color: #6e4d38; }
-    .nominal-keluar { color: #dc2626; font-weight: bold; white-space: nowrap; }
-    .nominal-masuk { color: #059669; font-weight: bold; white-space: nowrap; }
+    .riwayat-table th { text-align: left; padding: 11px 12px; border-bottom: 2px solid #EADFD3; color: #8C6D58; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+    .riwayat-table td { padding: 12px; border-bottom: 1px solid #F3ECE2; vertical-align: middle; }
+    .riwayat-table tr:hover td { background: #FBF9F6; }
+    .badge-kantong { display: inline-block; padding: 4px 10px; border-radius: 99px; font-size: 11px; background: #F3E6D8; color: #5C3419; font-weight: 700; }
+    .badge-kategori { display: inline-block; padding: 4px 10px; border-radius: 8px; font-size: 11px; background: #FBF9F6; border: 1px solid #EADFD3; color: #6E4D38; font-weight: 600; }
+    .nominal-keluar { color: #E11D48; font-weight: 800; white-space: nowrap; }
+    .nominal-masuk { color: #059669; font-weight: 800; white-space: nowrap; }
     .aksi-group { display: flex; gap: 6px; }
-    .btn-aksi { padding: 5px 10px; border-radius: 8px; font-size: 12px; border: 1px solid #d9cbbd; background: #fff; color: #4b2926; cursor: pointer; }
-    .btn-aksi.hapus { border-color: #fecaca; color: #dc2626; }
+    .btn-aksi { padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; border: 1px solid #EADFD3; background: #FBF9F6; color: #3B2314; cursor: pointer; }
+    .btn-aksi:hover { background: #F3E6D8; }
+    .btn-aksi.hapus { border-color: #FECACA; background: #FEF2F2; color: #DC2626; }
 </style>
 
 @if(session('success'))
@@ -92,7 +97,7 @@
                 <input type="text" id="catatan" name="catatan" class="form-control" value="{{ old('catatan') }}" placeholder="Contoh: Makan siang, Uang saku">
             </div>
 
-            <button type="submit" class="btn-submit" id="btn-simpan-trx">+ Simpan Transaksi</button>
+            <button type="submit" class="btn-submit" id="btn-simpan-trx">Simpan Transaksi</button>
             <button type="button" class="btn-cancel" id="btn-batal-trx" onclick="resetFormTrx()">Batal Edit</button>
         </form>
     </div>
@@ -133,7 +138,7 @@
 
         <div class="summary-strip">
             <span>Total Pemasukan: <strong style="color: #059669;">+ Rp {{ number_format($totalPemasukan ?? 0, 0, ',', '.') }}</strong></span>
-            <span>Total Pengeluaran: <strong style="color: #dc2626;">- Rp {{ number_format($totalPengeluaran ?? 0, 0, ',', '.') }}</strong></span>
+            <span>Total Pengeluaran: <strong style="color: #E11D48;">- Rp {{ number_format($totalPengeluaran ?? 0, 0, ',', '.') }}</strong></span>
         </div>
 
         <div class="table-wrapper">
@@ -174,7 +179,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" style="text-align: center; color: #8a7b73; padding: 24px;">
+                            <td colspan="6" style="text-align: center; color: #8C6D58; padding: 24px;">
                                 Belum ada riwayat transaksi. Catat transaksi pertama Anda di formulir sebelah kiri.
                             </td>
                         </tr>
@@ -206,7 +211,7 @@
         document.getElementById('form-transaksi').action = "{{ route('transaksi.store') }}";
         document.getElementById('trx-method').innerHTML = '';
         document.getElementById('form-transaksi').reset();
-        document.getElementById('btn-simpan-trx').innerText = '+ Simpan Transaksi';
+        document.getElementById('btn-simpan-trx').innerText = 'Simpan Transaksi';
         document.getElementById('btn-batal-trx').style.display = 'none';
     }
 </script>
