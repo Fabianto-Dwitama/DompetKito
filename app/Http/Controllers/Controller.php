@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 abstract class Controller
 {
     /**
-     * Memilih tampilan folder 'mobile.' atau 'desktop.' secara otomatis
+     * Memilih tampilan folder 'mobile.' atau 'desktop.' secara otomatis atau via ?mode=
      */
     protected function renderView(string $viewName, array $data = [])
     {
@@ -14,22 +14,15 @@ abstract class Controller
             session(['ui_mode' => request('mode') === 'mobile' ? 'mobile' : 'desktop']);
         }
 
-        // 2. Cek apakah user pernah memilih mode manual lewat URL
+        // 2. Gunakan mode pilihan manual jika tersimpan di session, jika tidak deteksi perangkat
         if (session()->has('ui_mode')) {
             $prefix = session('ui_mode');
         } else {
-            // 3. Jika belum, deteksi otomatis dari perangkat yang membuka web
             $userAgent = request()->header('User-Agent', '');
             $isMobile = preg_match('/(android|iphone|ipad|ipod|blackberry|windows phone|mobile)/i', $userAgent);
             $prefix = $isMobile ? 'mobile' : 'desktop';
         }
 
-        // 4. Fallback ke folder mobile jika file di folder desktop belum dibuat
-        $viewPath = "{$prefix}.{$viewName}";
-        if (!view()->exists($viewPath)) {
-            $viewPath = "mobile.{$viewName}";
-        }
-
-        return view($viewPath, $data);
+        return view("{$prefix}.{$viewName}", $data);
     }
 }
